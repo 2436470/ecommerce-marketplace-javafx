@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="18.0" maxWidth="1240.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.marketplace.products.controller.InactiveProductsController">
+    <children>
+        <VBox spacing="14.0" styleClass="hero-banner">
+            <children>
+                <HBox alignment="CENTER_LEFT">
+                    <children>
+                        <VBox spacing="6.0">
+                            <children>
+                                <Label text="Inactive Products" styleClass="hero-title" />
+                                <Label text="Archived products are hidden from the active catalogue until they are reactivated." wrapText="true" styleClass="hero-copy" />
+                            </children>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <HBox spacing="10.0">
+                            <children>
+                                <Label fx:id="countLabel" text="0 archived" styleClass="hero-pill" />
+                                <Button text="Back" onAction="#handleBack" styleClass="secondary-button" />
+                            </children>
+                        </HBox>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+
+        <VBox spacing="14.0" styleClass="surface-card">
+            <children>
+                <Label fx:id="emptyLabel" text="There are no inactive products." visible="false" managed="false" styleClass="muted-label"/>
+                <VBox fx:id="emptyStateBox" spacing="10.0" alignment="CENTER" visible="false" managed="false" styleClass="empty-state-card">
+                    <children>
+                        <Label text="All caught up" styleClass="empty-state-title" />
+                        <Label text="There are no archived products right now." styleClass="muted-label" />
+                    </children>
+                </VBox>
+                <FlowPane fx:id="productsPane" hgap="16.0" vgap="16.0" prefWrapLength="1120.0" />
+            </children>
+        </VBox>
+    </children>
+    <padding><Insets top="4" right="2" bottom="4" left="2"/></padding>
+</VBox>

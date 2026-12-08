@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="18.0" maxWidth="1120.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.marketplace.products.controller.CategoriesController">
+    <children>
+        <VBox spacing="14.0" styleClass="hero-banner">
+            <children>
+                <HBox alignment="CENTER_LEFT">
+                    <children>
+                        <VBox spacing="6.0">
+                            <children>
+                                <Label text="Category Management" styleClass="hero-title" />
+                                <Label text="Create reusable catalogue categories, rename them, and prevent accidental deletion when products are still assigned." wrapText="true" styleClass="hero-copy" />
+                            </children>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <HBox spacing="10.0">
+                            <children>
+                                <Button text="+ New Category" onAction="#handleAddCategory" styleClass="primary-button" />
+                                <Button text="Back" onAction="#handleBack" styleClass="secondary-button" />
+                            </children>
+                        </HBox>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+
+        <VBox spacing="12.0" styleClass="table-shell">
+            <children>
+                <HBox alignment="CENTER_LEFT">
+                    <children>
+                        <VBox spacing="4.0">
+                            <children>
+                                <Label text="All Categories" styleClass="section-title" />
+                                <Label text="Edit or delete categories below. Deletion is blocked if products are assigned." styleClass="page-subtitle" />
+                            </children>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="summaryLabel" text="0 categories" styleClass="summary-chip summary-chip-label" />
+                    </children>
+                </HBox>
+                <TableView fx:id="categoryTable" prefHeight="520.0" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="nameColumn" text="Category" prefWidth="340.0"/>
+                        <TableColumn fx:id="countColumn" text="Products" prefWidth="220.0"/>
+                        <TableColumn fx:id="actionColumn" text="Actions" prefWidth="260.0"/>
+                    </columns>
+                </TableView>
+            </children>
+        </VBox>
+    </children>
+    <padding><Insets top="4" right="2" bottom="4" left="2"/></padding>
+</VBox>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.TilePane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="18.0" maxWidth="1240.0" styleClass="page-frame" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.marketplace.products.controller.CatalogueController">
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="page-header-row">
+            <children>
+                <VBox spacing="4.0">
+                    <children>
+                        <Label text="Catalogue" styleClass="page-title" />
+                        <Label text="Browse active products in a cleaner grid layout and open actions directly from each card." wrapText="true" styleClass="page-subtitle" />
+                    </children>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="resultsSummaryLabel" text="0 products" styleClass="summary-chip summary-chip-label" />
+                <Button text="Add Product" onAction="#handleAddNew" styleClass="primary-button" />
+                <Button text="Categories" onAction="#handleManageCategories" styleClass="secondary-button" />
+                <Button text="Inactive" onAction="#handleViewInactive" styleClass="secondary-button" />
+            </children>
+        </HBox>
+
+        <VBox spacing="14.0" styleClass="filter-card">
+            <children>
+                <Label text="Filter products" styleClass="filter-section-label" />
+                <GridPane hgap="12.0" vgap="12.0">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="28.0" />
+                        <ColumnConstraints percentWidth="19.0" />
+                        <ColumnConstraints percentWidth="15.0" />
+                        <ColumnConstraints percentWidth="15.0" />
+                        <ColumnConstraints percentWidth="14.0" />
+                        <ColumnConstraints percentWidth="9.0" />
+                    </columnConstraints>
+                    <children>
+                        <VBox spacing="6.0" GridPane.columnIndex="0">
+                            <children>
+                                <Label text="Search" styleClass="field-label" />
+                                <TextField fx:id="searchField" promptText="Search by name or description" />
+                            </children>
+                        </VBox>
+                        <VBox spacing="6.0" GridPane.columnIndex="1">
+                            <children>
+                                <Label text="Category" styleClass="field-label" />
+                                <ComboBox fx:id="categoryFilterCombo" maxWidth="1.7976931348623157E308" />
+                            </children>
+                        </VBox>
+                        <VBox spacing="6.0" GridPane.columnIndex="2">
+                            <children>
+                                <Label text="Min price" styleClass="field-label" />
+                                <TextField fx:id="minPriceField" promptText="0.00" />
+                            </children>
+                        </VBox>
+                        <VBox spacing="6.0" GridPane.columnIndex="3">
+                            <children>
+                                <Label text="Max price" styleClass="field-label" />
+                                <TextField fx:id="maxPriceField" promptText="999.99" />
+                            </children>
+                        </VBox>
+                        <VBox spacing="6.0" GridPane.columnIndex="4">
+                            <children>
+                                <Label text="Status" styleClass="field-label" />
+                                <ComboBox fx:id="statusFilterCombo" maxWidth="1.7976931348623157E308" />
+                            </children>
+                        </VBox>
+                        <HBox spacing="8.0" alignment="BOTTOM_RIGHT" GridPane.columnIndex="5">
+                            <children>
+                                <Button text="Apply" onAction="#performSearch" styleClass="primary-button" />
+                                <Button text="Reset" onAction="#handleReset" styleClass="secondary-button" />
+                            </children>
+                        </HBox>
+                    </children>
+                </GridPane>
+            </children>
+        </VBox>
+
+        <VBox spacing="12.0" styleClass="table-shell" VBox.vgrow="ALWAYS">
+            <children>
+                <Label fx:id="noResultsLabel" text="No products matched the current filters." visible="false" managed="false" styleClass="muted-label" />
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" prefHeight="620.0" VBox.vgrow="ALWAYS" styleClass="content-scroll catalogue-grid-scroll">
+                    <content>
+                        <TilePane fx:id="productTilePane" hgap="16.0" vgap="16.0" prefColumns="3" prefTileWidth="292.0" tileAlignment="TOP_LEFT" styleClass="catalogue-grid" />
+                    </content>
+                </ScrollPane>
+            </children>
+        </VBox>
+    </children>
+    <padding><Insets top="4" right="2" bottom="4" left="2"/></padding>
+</VBox>

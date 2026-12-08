@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="18.0" maxWidth="1240.0" styleClass="page-frame" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.marketplace.products.controller.DashboardController">
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="page-header-row">
+            <children>
+                <VBox spacing="4.0">
+                    <children>
+                        <Label text="Products Dashboard" styleClass="page-title" />
+                        <Label text="Overview of your catalogue, stock visibility, and recent product activity." wrapText="true" styleClass="page-subtitle" />
+                    </children>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button text="Add Product" onAction="#handleAddProduct" styleClass="primary-button" />
+                <Button text="Categories" onAction="#handleManageCategories" styleClass="secondary-button" />
+                <Button text="Inactive" onAction="#handleViewInactiveProducts" styleClass="secondary-button" />
+            </children>
+        </HBox>
+
+        <HBox spacing="16.0">
+            <children>
+                <VBox fx:id="totalProductsCard" spacing="8.0" styleClass="metric-card metric-card-clickable" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label text="Total products" styleClass="stat-caption" />
+                        <Label fx:id="totalProductsLabel" styleClass="stat-number" />
+                        <Label text="All catalogue items" wrapText="true" styleClass="muted-label" />
+                    </children>
+                </VBox>
+                <VBox fx:id="activeProductsCard" spacing="8.0" styleClass="metric-card metric-card-clickable" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label text="Active" styleClass="stat-caption" />
+                        <Label fx:id="activeProductsLabel" styleClass="stat-number" />
+                        <Label text="Visible in the live catalogue" wrapText="true" styleClass="muted-label" />
+                    </children>
+                </VBox>
+                <VBox fx:id="inactiveProductsCard" spacing="8.0" styleClass="metric-card metric-card-clickable" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label text="Inactive" styleClass="stat-caption" />
+                        <Label fx:id="inactiveProductsLabel" styleClass="stat-number" />
+                        <Label text="Archived and ready to restore" wrapText="true" styleClass="muted-label" />
+                    </children>
+                </VBox>
+                <VBox fx:id="outOfStockCard" spacing="8.0" styleClass="metric-card metric-card-clickable" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label text="Out of stock" styleClass="stat-caption" />
+                        <Label fx:id="outOfStockLabel" styleClass="stat-number" />
+                        <Label text="Needs replenishment or review" wrapText="true" styleClass="muted-label" />
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+
+        <GridPane hgap="18.0" vgap="18.0">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="56.0" />
+                <ColumnConstraints percentWidth="44.0" />
+            </columnConstraints>
+            <children>
+                <VBox spacing="12.0" styleClass="table-shell" GridPane.columnIndex="0">
+                    <children>
+                        <HBox alignment="CENTER_LEFT">
+                            <children>
+                                <VBox spacing="4.0">
+                                    <children>
+                                        <Label text="Recent Products" styleClass="section-title" />
+                                        <Label text="Latest entries and updates. Double-click a row to open the product details page." styleClass="page-subtitle" />
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                        <TableView fx:id="recentProductsTable" prefHeight="420.0" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="nameColumn" text="Name" prefWidth="220.0"/>
+                                <TableColumn fx:id="categoryColumn" text="Category" prefWidth="170.0"/>
+                                <TableColumn fx:id="priceColumn" text="Price" prefWidth="120.0"/>
+                                <TableColumn fx:id="statusColumn" text="Status" prefWidth="130.0"/>
+                                <TableColumn fx:id="actionColumn" text="Actions" prefWidth="150.0"/>
+                            </columns>
+                        </TableView>
+                    </children>
+                </VBox>
+                <VBox spacing="12.0" styleClass="surface-card" GridPane.columnIndex="1">
+                    <children>
+                        <VBox spacing="4.0">
+                            <children>
+                                <Label text="Category Snapshot" styleClass="section-title" />
+                                <Label text="Active products grouped by category." styleClass="page-subtitle" />
+                            </children>
+                        </VBox>
+                        <StackPane prefHeight="420.0" VBox.vgrow="ALWAYS" styleClass="chart-shell">
+                            <children>
+                                <BarChart fx:id="categoryChart" prefHeight="420.0" categoryGap="18.0" legendVisible="false" animated="false" VBox.vgrow="ALWAYS">
+                                    <xAxis><CategoryAxis /></xAxis>
+                                    <yAxis><NumberAxis forceZeroInRange="true" /></yAxis>
+                                </BarChart>
+                                <Label fx:id="chartEmptyLabel" text="No category data available." visible="false" managed="false" styleClass="muted-label" />
+                            </children>
+                        </StackPane>
+                    </children>
+                </VBox>
+            </children>
+        </GridPane>
+    </children>
+    <padding><Insets top="4" right="2" bottom="4" left="2"/></padding>
+</VBox>

@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="rootBox" spacing="18.0" maxWidth="1240.0" styleClass="page-frame" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.marketplace.products.controller.ProductFormController">
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="page-header-row">
+            <children>
+                <VBox spacing="6.0">
+                    <children>
+                        <Label fx:id="pageTitleLabel" text="Add New Product" styleClass="page-title"/>
+                        <Label fx:id="helperLabel" wrapText="true" styleClass="page-subtitle"/>
+                    </children>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="formModeLabel" text="Create Mode" styleClass="hero-pill compact-pill"/>
+            </children>
+        </HBox>
+
+        <HBox spacing="18.0" alignment="TOP_LEFT">
+            <children>
+                <VBox spacing="14.0" prefWidth="360.0" minWidth="360.0" styleClass="surface-card media-manager-card">
+                    <children>
+                        <VBox spacing="4.0">
+                            <children>
+                                <Label text="Image Manager" styleClass="section-title" />
+                                <Label fx:id="imageHintLabel" text="Upload product photos and select which one should be used as the cover image." wrapText="true" styleClass="page-subtitle" />
+                            </children>
+                        </VBox>
+                        <StackPane styleClass="image-preview-shell" prefWidth="320.0" prefHeight="320.0" minHeight="320.0">
+                            <children>
+                                <VBox spacing="10.0" alignment="CENTER">
+                                    <children>
+                                        <ImageView fx:id="primaryImageView" fitWidth="250.0" fitHeight="230.0" preserveRatio="true" smooth="true"/>
+                                        <Label text="Cover image preview" styleClass="image-drop-zone-title" />
+                                        <Label text="Select a thumbnail below to make it the cover image." styleClass="image-drop-zone-copy" wrapText="true"/>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </StackPane>
+                        <HBox spacing="10.0">
+                            <children>
+                                <Button text="Choose files" onAction="#handleChooseImages" styleClass="primary-button"/>
+                                <Button text="Remove all" onAction="#handleRemoveAllImages" styleClass="secondary-button"/>
+                            </children>
+                        </HBox>
+                        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" prefHeight="220.0" styleClass="thin-scroll-pane">
+                            <content>
+                                <FlowPane fx:id="thumbnailsPane" hgap="10.0" vgap="10.0" prefWrapLength="300.0" />
+                            </content>
+                        </ScrollPane>
+                    </children>
+                    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                </VBox>
+
+                <VBox spacing="18.0" HBox.hgrow="ALWAYS">
+                    <children>
+                        <VBox spacing="16.0" styleClass="surface-card">
+                            <children>
+                                <VBox spacing="4.0">
+                                    <children>
+                                        <Label text="Product Information" styleClass="section-title" />
+                                        <Label text="Enter the required fields below. Validation, category assignment, and automatic stock status are handled for you." wrapText="true" styleClass="page-subtitle" />
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="8.0">
+                                    <children>
+                                        <Label text="Product name" styleClass="field-label" />
+                                        <TextField fx:id="productNameField" promptText="Example Product" />
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="8.0">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT">
+                                            <children>
+                                                <Label text="Categories" styleClass="field-label" />
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <Label fx:id="selectedCategoriesLabel" text="0 selected" styleClass="summary-chip summary-chip-label" />
+                                            </children>
+                                        </HBox>
+                                        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" prefHeight="110.0" styleClass="thin-scroll-pane categories-scroll-shell">
+                                            <content>
+                                                <FlowPane fx:id="categoriesPane" hgap="10.0" vgap="10.0" prefWrapLength="760.0" />
+                                            </content>
+                                        </ScrollPane>
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="8.0">
+                                    <children>
+                                        <Label text="Description" styleClass="field-label" />
+                                        <TextArea fx:id="descriptionArea" promptText="A brief description of the product" prefRowCount="6" wrapText="true" styleClass="product-description-input" />
+                                    </children>
+                                </VBox>
+
+                                <GridPane hgap="16.0" vgap="12.0">
+                                    <columnConstraints>
+                                        <ColumnConstraints percentWidth="50.0"/>
+                                        <ColumnConstraints percentWidth="50.0"/>
+                                    </columnConstraints>
+                                    <children>
+                                        <VBox spacing="8.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                            <children>
+                                                <Label text="Price" styleClass="field-label" />
+                                                <TextField fx:id="priceField" promptText="99.99" />
+                                            </children>
+                                        </VBox>
+                                        <VBox spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                            <children>
+                                                <Label text="Available stock quantity" styleClass="field-label" />
+                                                <TextField fx:id="stockField" promptText="50" />
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </GridPane>
+                            </children>
+                            <padding><Insets top="22" right="22" bottom="22" left="22"/></padding>
+                        </VBox>
+
+                        <HBox spacing="18.0" alignment="TOP_LEFT">
+                            <children>
+                                <VBox spacing="8.0" styleClass="metric-card" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label text="Automatic Availability" styleClass="section-title" />
+                                        <Label text="Status is derived automatically from stock quantity and whether the product is active." wrapText="true" styleClass="page-subtitle" />
+                                        <HBox spacing="12.0" alignment="CENTER_LEFT">
+                                            <children>
+                                                <Label fx:id="computedStatusLabel" text="In Stock" styleClass="status-pill status-in-stock"/>
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <Label text="Active" styleClass="field-label"/>
+                                                <CheckBox fx:id="activeToggle" selected="true" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                                <VBox spacing="10.0" alignment="CENTER_RIGHT" prefWidth="260.0">
+                                    <children>
+                                        <Button text="Cancel" maxWidth="1.7976931348623157E308" onAction="#handleCancel" styleClass="secondary-button"/>
+                                        <Button fx:id="saveButton" text="Add Product" maxWidth="1.7976931348623157E308" onAction="#handleSave" styleClass="primary-button"/>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+    </children>
+    <padding><Insets top="4" right="2" bottom="4" left="2"/></padding>
+</VBox>
